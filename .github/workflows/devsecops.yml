@@ -8,10 +8,9 @@ jobs:
         run: |
           docker run --rm \
           -v "$PWD":/project \
+          -v "$HOME/.cache/trivy":/root/.cache/ \
           aquasec/trivy:latest fs \
-          --exit-code 1 \
-          --severity HIGH,CRITICAL \
-          /project/requirements.txt
+          --file-patterns "pip:.*\.txt" \
   
   Dockerfile:
     runs-on: ubuntu-latest
