@@ -6,7 +6,13 @@ jobs:
     steps:
       - name: Dependances
         run: |
-          docker run --rm -v "$PWD":/project aquasec/trivy:latest fs --exit-code 1 --severity HIGH,CRITICAL /project/requirements.txt
+          docker run --rm \
+          -v "$PWD":/project \
+          aquasec/trivy:latest fs \
+          --exit-code 1 \
+          --severity HIGH,CRITICAL \
+          /project/requirements.txt
+  
   Dockerfile:
     runs-on: ubuntu-latest
     needs: Dependances
